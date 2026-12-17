@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Whole Universe for My Universe 🌷💋</title>
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffd6e7;
+      --bg-3: #ffb3d1;
+      --card: rgba(255, 250, 252, 0.93);
+      --text: #4a1c30;
+      --muted: #8c4a66;
+      --accent: #d62868;
+      --accent-2: #ff5c97;
+      --border: rgba(214, 40, 104, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 107, 157, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(214, 40, 104, 0.18), transparent 35%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      color: var(--text);
+      line-height: 1.9;
+      padding: 44px 16px 64px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating tulips & kisses */
+    .float-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) rotate(18deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Burst kisses on button tap */
+    .burst-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.7rem;
+      animation: burstFly 1.35s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 42px 34px;
+      box-shadow:
+        0 20px 55px rgba(180, 35, 90, 0.18),
+        inset 0 0 24px rgba(255, 182, 210, 0.35);
+    }
+
+    .top-bouquet {
+      text-align: center;
+      font-size: 1.7rem;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: clamp(1.9rem, 4.8vw, 2.7rem);
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .names {
+      text-align: center;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .names strong { color: var(--accent); }
+
+    /* Music Card */
+    .music-box {
+      background: linear-gradient(135deg, #ffe3ee, #ffd0e3);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .music-title {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    audio {
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    .song-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+    }
+
+    p {
+      margin: 0 0 24px;
+      font-size: 1.08rem;
+      white-space: pre-line;
+    }
+
+    .kiss-divider {
+      text-align: center;
+      font-size: 1.25rem;
+      letter-spacing: 10px;
+      margin: 26px 0;
+    }
+
+    /* Interactive Tap for a Kiss section */
+    .kiss-zone {
+      text-align: center;
+      margin: 34px 0 18px;
+      padding: 22px 16px;
+      background: rgba(255, 224, 237, 0.55);
+      border: 1.5px dashed var(--border);
+      border-radius: 20px;
+    }
+
+    .kiss-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(214, 40, 104, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kiss-btn:active {
+      transform: scale(0.94);
+    }
+
+    .kiss-note {
+      margin-top: 12px;
+      font-size: 0.98rem;
+      color: var(--accent);
+      font-style: italic;
+      min-height: 1.5em;
+    }
+
+    .kiss-count {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sign {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--border);
+      color: var(--accent);
+      font-style: italic;
+      font-size: 1.15rem;
+      text-align: right;
+    }
+
+    .bottom-bouquet {
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 5px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 30px 20px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="float-layer" id="floatLayer"></div>
+
+  <main class="wrap">
+    <div class="top-bouquet">🌷💋🌷💋🌷</div>
+    <div class="tag">Sealed With A Thousand Kisses</div>
+    <h1>A Whole Universe for My Universe</h1>
+    <div class="names">
+      For <strong>[His Name]</strong> 💋 — Forever yours, <strong>[Your Name]</strong> 🌷
+    </div>
+
+    <!-- SONG SECTION: Put your MP3 filename in src="song.mp3" OR paste a Spotify/YouTube link below -->
+    <div class="music-box">
+      <div class="music-title">🎶 Our Song — Press Play While You Read 🌷</div>
+      <audio controls loop>
+        <source src="song.mp3" type="audio/mpeg" />
+      </audio>
+      <div>
+        <a class="song-link" href="PASTE_SPOTIFY_OR_YOUTUBE_LINK_HERE" target="_blank" rel="noopener">
+          Or open our song directly here 💋↗
+        </a>
+      </div>
+    </div>
+
+    <!-- PASTE YOUR LONG PARAGRAPHS BELOW -->
+    <p>My dearest [His Name],
+
+    Paste your first long paragraph here. Every line break and space you add will stay exactly how you wrote it.</p>
+
+    <div class="kiss-divider">💋 🌷 💋</div>
+
+    <p>Paste your second long paragraph here (copy the &lt;p&gt;...&lt;/p&gt; block as many times as you want for more paragraphs).</p>
+
+    <!-- TAP FOR A KISS BUTTON -->
+    <div class="kiss-zone">
+      <button class="kiss-btn" id="kissBtn" type="button">Tap for a Kiss 💋🌷</button>
+      <div class="kiss-note" id="kissNote">Every tap sends you a real one from me 🩷</div>
+      <div class="kiss-count" id="kissCount">Kisses collected: 0 💋</div>
+    </div>
+
+    <div class="sign">
+      Covered in pink tulips &amp; endless kisses,<br />
+      <strong>[Your Name] 💋🌷</strong>
+    </div>
+    <div class="bottom-bouquet">🌷🌷💋🌷🌷</div>
+  </main>
+
+  <script>
+    // Ambient floating tulips & kisses
+    const layer = document.getElementById("floatLayer");
+    const icons = ["🌷", "💋", "🌷", "🩷", "💋", "🌷"];
+    for (let i = 0; i < 24; i++) {
+      const span = document.createElement("span");
+      span.className = "float-item";
+      span.textContent = icons[i % icons.length];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = 8 + Math.random() * 10 + "s";
+      span.style.animationDelay = Math.random() * 10 + "s";
+      span.style.fontSize = 1.1 + Math.random() * 1.1 + "rem";
+      layer.appendChild(span);
+    }
+
+    // Tap for a kiss burst + sweet messages
+    const kissBtn = document.getElementById("kissBtn");
+    const kissNote = document.getElementById("kissNote");
+    const kissCount = document.getElementById("kissCount");
+    const sweetLines = [
+      "Mwah! Right on your forehead 💋🌷",
+      "One soft kiss for my favorite person 🩷",
+      "Saving a thousand more for the next time I see you 💋",
+      "You're my whole universe, always 🌷✨",
+      "Caught another kiss! No refunds 💋😂",
+      "Sending you the biggest hug & kiss right now 🩷🌷"
+    ];
+    let count = 0;
+
+    kissBtn.addEventListener("click", (e) => {
+      count++;
+      kissCount.textContent = `Kisses collected: ${count} 💋`;
+      kissNote.textContent = sweetLines[(count - 1) % sweetLines.length];
+
+      const rect = kissBtn.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const burstIcons = ["💋", "🌷", "🩷", "💋", "✨", "🌷"];
+
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-item";
+        el.textContent = burstIcons[i % burstIcons.length];
+        el.style.left = originX + "px";
+        el.style.top = originY + "px";
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 80 + Math.random() * 130;
+        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--dy", Math.sin(angle) * dist - 40 + "px");
+        el.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    });
+  </script>
+</body>
+</html>
